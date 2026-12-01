@@ -3,7 +3,7 @@ module github.com/ForbiddenR/snotes
 go 1.27
 
 require (
-	github.com/golang-jwt/jwt/v5 v5.3.1
+	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/pquerna/otp v1.5.0
 )
 
