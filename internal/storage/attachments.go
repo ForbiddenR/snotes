@@ -3,6 +3,7 @@ package storage
 import (
 	"crypto/rand"
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
 	"os"
@@ -15,6 +16,7 @@ import (
 var ErrInvalidAttachmentFilename = errors.New("invlid attachment filename")
 
 func (s *Store) SaveAttachment(filename string, src io.Reader) (string, error) {
+	fmt.Println("filename", filename)
 	if !validAttachmentFilename(filename) {
 		return "", ErrInvalidAttachmentFilename
 	}
@@ -88,7 +90,7 @@ func validAttachmentFilename(filename string) bool {
 	return strings.TrimSpace(filename) != "" &&
 		filename != "." &&
 		filename != ".." &&
-		strings.ContainsAny(filename, `<>:"/\|?*`) &&
+		!strings.ContainsAny(filename, `<>:"/\|?*`) &&
 		strings.IndexFunc(filename, unicode.IsControl) == -1
 }
 

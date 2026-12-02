@@ -53,7 +53,7 @@ func (s *Store) ListNotes() ([]NoteInfo, error) {
 	notes := make([]NoteInfo, 0)
 	for _, entry := range entries {
 		name := entry.Name()
-		if !strings.HasSuffix(name, ".md") || entry.Type().IsRegular() {
+		if !strings.HasSuffix(name, ".md") || !entry.Type().IsRegular() {
 			continue
 		}
 
@@ -80,7 +80,7 @@ func (s *Store) ListNotes() ([]NoteInfo, error) {
 func (s *Store) CreateNote(title, content string) (Note, error) {
 	name, err := noteFilename(strings.TrimSpace(title))
 	if err != nil {
-		return Note{}, nil
+		return Note{}, err
 	}
 
 	s.noteMu.Lock()
