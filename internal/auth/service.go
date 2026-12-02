@@ -38,7 +38,7 @@ func New(cfg Config) (*Service, error) {
 		return nil, errors.New("username and password are required")
 	}
 	if len(cfg.SigningKey) == 0 {
-		return nil, errors.New("JOW signing key is required")
+		return nil, errors.New("JWT signing key is required")
 	}
 	if cfg.TokenTTL <= 0 {
 		return nil, errors.New("token TTL must be postive")
