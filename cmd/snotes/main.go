@@ -114,8 +114,8 @@ func listenAndServe(address string, handler http.Handler) error {
 		err := server.Serve(listener)
 		if errors.Is(err, http.ErrServerClosed) {
 			err = nil
-			done <- err
 		}
+		done <- err
 	}()
 
 	slog.Info("snotes listeing", "address", listener.Addr().String())

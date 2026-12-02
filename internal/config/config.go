@@ -94,6 +94,7 @@ func Load() (Config, error) {
 			PathPrefix:       os.Getenv("SNOTES_PATH_PREFIX"),
 			QuickAccessHide:  quickAccessHide,
 			QuickAccessTitle: envOrDefault("SNOTES_QUICK_ACCESS_TITLE", "RECENTLY MODIFIED"),
+			QuickAccessTerm:  envOrDefault("SNOTES_QUICK_ACCESS_TERM", "*"),
 			QuickAccessSort:  quickAccessSort,
 			QuickAccessLimit: quickAccessLimit,
 		},

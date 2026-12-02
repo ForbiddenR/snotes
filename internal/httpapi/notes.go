@@ -43,6 +43,7 @@ func (s *Server) createNote(w http.ResponseWriter, r *http.Request) {
 	}
 	if input.Title == nil {
 		writeError(w, http.StatusUnprocessableEntity, "A note title is required.")
+		return
 	}
 
 	note, err := s.notes.CreateNote(*input.Title, input.Content)

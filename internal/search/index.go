@@ -109,7 +109,7 @@ func extractTags(content string) []string {
 	for _, match := range tagPattern.FindAllStringSubmatchIndex(text, -1) {
 		start, end := match[2], match[3]
 		if end < len(text) {
-			next, _ := utf8.DecodeLastRuneInString(text[end:])
+			next, _ := utf8.DecodeRuneInString(text[end:])
 			if !unicode.IsSpace(next) {
 				continue
 			}
