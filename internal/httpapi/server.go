@@ -15,9 +15,13 @@ import (
 )
 
 type Config struct {
-	AuthType        string `json:"authType"`
-	PathPrefix      string `json:"-"`
-	QuickAccessHide bool   `json:"quickAccessHide"`
+	AuthType         string `json:"authType"`
+	PathPrefix       string `json:"-"`
+	QuickAccessHide  bool   `json:"quickAccessHide"`
+	QuickAccessTitle string `json:"quickAccessTitle"`
+	QuickAccessTerm  string `json:"quickAccessTerm"`
+	QuickAccessSort  string `json:"quickAccessSort"`
+	QuickAccessLimit int    `json:"quickAccessLimit"`
 }
 
 type Server struct {
